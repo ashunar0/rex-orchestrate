@@ -1,0 +1,17 @@
+{
+  "UserPromptSubmit": [
+    { "hooks": [{ "type": "command", "command": "\"$HOME/.claude/hooks/agent-status.sh\" busy" }] }
+  ],
+  "PostToolUse": [
+    { "hooks": [{ "type": "command", "command": "\"$HOME/.claude/hooks/agent-status.sh\" busy" }] }
+  ],
+  "Notification": [
+    {
+      "matcher": "permission_prompt|agent_needs_input",
+      "hooks": [{ "type": "command", "command": "\"$HOME/.claude/hooks/agent-status.sh\" approve" }]
+    }
+  ],
+  "Stop": [
+    { "hooks": [{ "type": "command", "command": "\"$HOME/.claude/hooks/agent-status.sh\" done" }] }
+  ]
+}
