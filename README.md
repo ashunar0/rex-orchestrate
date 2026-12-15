@@ -58,6 +58,10 @@ GitHub の「Code → Download ZIP」でダウンロードしたものを渡し�
 
 マージと push は自動では行わない。差分を見て自分で決める。
 
+## Neovim も同じ環境にする場合
+
+設定は [ashunar0/nvim-config](https://github.com/ashunar0/nvim-config) にある。README の「別の Mac で使う」の手順でインストールする。
+
 ## うまくいかないとき
 
 | 症状 | 対処 |
