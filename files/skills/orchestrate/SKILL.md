@@ -51,12 +51,15 @@ rex window new NAME -c "$repo" --focus=false --json -- claude -n NAME -w NAME
 
 ## 5. 結果をまとめる
 
-全員の返事がそろったら、ワーカーごとに次を見せる。
+全員の返事がそろったら、ワーカーごとに次を見せる。比べる相手はリポジトリの既定のブランチ（`main` とは限らない。`master` のこともある）。
 
 ```sh
-git -C "$repo" log --oneline main..worktree-NAME
-git -C "$repo" diff --stat main...worktree-NAME
+base=$(git -C "$repo" symbolic-ref --short refs/remotes/origin/HEAD | sed 's@^origin/@@')
+git -C "$repo" log --oneline "$base"..worktree-NAME
+git -C "$repo" diff --stat "$base"...worktree-NAME
 ```
+
+`base` が空のとき（`origin/HEAD` が無いとき）は `git -C "$repo" remote set-head origin -a` を実行してから取り直す。
 
 ワーカーの要約と合わせて表にする。マージするかどうか、どの順でマージするかはユーザーが決める。司令塔からはマージしない。
 
