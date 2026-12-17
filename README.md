@@ -28,9 +28,6 @@ cd rex-orchestrate
 ./install.sh
 ```
 
-このリポジトリは private なので、ashunar0 のアカウントでアクセスできない Mac では、
-GitHub の「Code → Download ZIP」でダウンロードしたものを渡し、展開したフォルダで `bash install.sh` を実行する。
-
 `install.sh` が変更するもの:
 
 | 場所 | 内容 |
